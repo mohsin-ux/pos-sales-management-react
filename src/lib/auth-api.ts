@@ -10,7 +10,10 @@ import {
 
 export const authApi = {
   async login(payload: LoginRequest): Promise<LoginResponse> {
-    const { data } = await api.post<ApiResponse<LoginResponse>>(API_ENDPOINTS.AUTH.LOGIN, payload);
+    const { data } = await api.post<ApiResponse<LoginResponse>>(API_ENDPOINTS.AUTH.LOGIN, {
+      ...payload,
+      client: 'pos',
+    });
     return data.data;
   },
   async me(): Promise<User> {
