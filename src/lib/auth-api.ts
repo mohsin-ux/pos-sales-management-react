@@ -2,9 +2,9 @@ import api from '@/lib/api';
 import { API_ENDPOINTS } from '@/lib/constants';
 import {
   type ApiResponse,
+  type ChangePasswordRequest,
   type LoginRequest,
   type LoginResponse,
-  type RefreshResponse,
   type User,
 } from '@/lib/types';
 
@@ -23,10 +23,11 @@ export const authApi = {
   async logout(): Promise<void> {
     await api.post(API_ENDPOINTS.AUTH.LOGOUT);
   },
-  async refresh(refreshToken: string): Promise<RefreshResponse> {
-    const { data } = await api.post<ApiResponse<RefreshResponse>>(API_ENDPOINTS.AUTH.REFRESH, {
-      refreshToken,
-    });
-    return data.data;
+  async changePassword(payload: ChangePasswordRequest): Promise<string> {
+    const { data } = await api.post<ApiResponse<{ message: string }>>(
+      API_ENDPOINTS.AUTH.CHANGE_PASSWORD,
+      payload,
+    );
+    return data.data.message;
   },
 };

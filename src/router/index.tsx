@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 
 import { RequireAuth } from '@/components/require-auth';
+import { ChangePasswordPage } from '@/pages/change-password';
 import { LoginForm } from '@/pages/login-form';
 import { ROUTES } from '@/lib/constants';
 import { HomePage } from '@/pages/home';
@@ -13,6 +14,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.HOME,
         element: <HomePage />,
+      },
+      {
+        path: ROUTES.CHANGE_PASSWORD,
+        element: <ChangePasswordPage />,
       },
       {
         path: ROUTES.PRODUCTS,

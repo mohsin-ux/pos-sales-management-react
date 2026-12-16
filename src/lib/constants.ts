@@ -4,6 +4,7 @@ export const API_ENDPOINTS = {
     REFRESH: '/auth/refresh',
     ME: '/auth/me',
     LOGOUT: '/auth/logout',
+    CHANGE_PASSWORD: '/auth/change-password',
   },
   PRODUCTS: {
     LIST: '/products',
@@ -22,5 +23,6 @@ export const STORAGE_KEYS = {
 export const ROUTES = {
   HOME: '/',
   LOGIN: '/login',
+  CHANGE_PASSWORD: '/change-password',
   PRODUCTS: '/products',
 } as const;

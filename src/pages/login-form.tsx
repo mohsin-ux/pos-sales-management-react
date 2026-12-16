@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +18,8 @@ import { useAuthStore } from '@/store/auth-store';
 
 export function LoginForm() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const passwordChanged = searchParams.get('changed') === '1';
   const setUser = useAuthStore((state) => state.setUser);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -41,6 +43,12 @@ export function LoginForm() {
       onSuccess: (data) => {
         setUser(data.user);
 
+        if (data.user.mustChangePassword) {
+          toast.info('Please change your password to continue.');
+          navigate(ROUTES.CHANGE_PASSWORD, { replace: true });
+          return;
+        }
+
         toast.success('Logged in successfully');
         navigate(ROUTES.HOME, { replace: true });
       },
@@ -58,6 +66,14 @@ export function LoginForm() {
           <CardDescription>Enter your email below to login to your account</CardDescription>
         </CardHeader>
         <CardContent>
+          {passwordChanged && (
+            <div
+              role="status"
+              className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"
+            >
+              Password updated. Please log in with your new password.
+            </div>
+          )}
           <form onSubmit={handleSubmit(onSubmit)} noValidate>
             <FieldGroup>
               <Field>
@@ -65,7 +81,7 @@ export function LoginForm() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="m@example.com"
+                  placeholder="Enter your email address"
                   autoComplete="email"
                   aria-invalid={!!errors.email}
                   disabled={isPending}
@@ -79,6 +95,7 @@ export function LoginForm() {
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter your password"
                     autoComplete="current-password"
                     aria-invalid={!!errors.password}
                     disabled={isPending}
