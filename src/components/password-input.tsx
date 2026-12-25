@@ -9,7 +9,7 @@ export function PasswordInput(props: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
 
   return (
-    <>
+    <div className='flex border border-2 hover:shadow-md rounded-md'>
       <InputGroupInput type={visible ? 'text' : 'password'} {...props} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton
@@ -20,6 +20,6 @@ export function PasswordInput(props: PasswordInputProps) {
           {visible ? <EyeOff /> : <Eye />}
         </InputGroupButton>
       </InputGroupAddon>
-    </>
+    </div>
   );
 }
