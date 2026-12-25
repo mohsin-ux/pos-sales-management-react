@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { getApiErrorMessage } from '@/lib/api';
+import { APP_CONFIG } from '@/lib/app-config';
 import { authApi } from '@/lib/auth-api';
 import { ROUTES } from '@/lib/constants';
 import { productApi } from '@/lib/product-api';
@@ -139,8 +140,12 @@ export function HomePage() {
       <Card className="bg-white shadow-sm ring-emerald-100">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-3xl font-bold tracking-tight text-emerald-950">
-            <img src="/favicon.svg" alt="" className="size-9 shrink-0" />
-            Gadgets Gallery
+            <img
+              src={APP_CONFIG.logo}
+              alt={`${APP_CONFIG.name} logo`}
+              className="size-9 shrink-0"
+            />
+            {APP_CONFIG.name}
           </CardTitle>
           <CardDescription className="text-base text-emerald-900/60">
             Search for products by name and select one or more.
