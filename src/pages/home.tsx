@@ -139,7 +139,8 @@ export function HomePage() {
       <Card className="bg-white shadow-sm ring-emerald-100">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-3xl font-bold tracking-tight text-emerald-950">
-            Quick POS
+            <img src="/favicon.svg" alt="" className="size-9 shrink-0" />
+            Gadgets Gallery
           </CardTitle>
           <CardDescription className="text-base text-emerald-900/60">
             Search for products by name and select one or more.
